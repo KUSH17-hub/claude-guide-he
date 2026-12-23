@@ -30,10 +30,14 @@ const REPLIES = [
    'בראנץ׳ שקט: גבינות, סלטים ומאפים, עם מוזיקה חלשה. בערך 550 ש״ח.']
 ];
 const keys = Object.keys(ASK);
+let step = 0;
 function showStep(n) {
+  step = n;
+  $('#next').textContent = n < 3 ? `הוסיפו ${NAMES[keys[n + 1]]}` : 'חזרה להתחלה';
   $('#steps').querySelectorAll('button').forEach((b, i) => {
     b.classList.toggle('on', i <= n);
     b.setAttribute('aria-pressed', i <= n);
+    b.textContent = (i <= n ? '' : '+ ') + NAMES[keys[i]];
   });
   $('#demo-ask').replaceChildren(...segments(Object.fromEntries(keys.slice(0, n + 1).map(k => [k, ASK[k]]))));
   const r = REPLIES[n];
@@ -51,6 +55,7 @@ keys.forEach((k, i) => {
   b.onclick = () => showStep(i);
   $('#steps').append(b);
 });
+$('#next').onclick = () => showStep((step + 1) % 4);
 showStep(0);
 
 /* דוגמאות */
@@ -111,6 +116,22 @@ async function copy(b, text) {
   clearTimeout(b.timer);
   b.timer = setTimeout(() => { b.textContent = label; }, 2000);
 }
+/* הטופס: שדה ריק מופיע בבקשה כמקום למילוי */
+const BLANK = { g: ['אני רוצה: ', 'מה לקבל'], b: ['הרקע: ', 'למי זה ומה המצב'], d: ['חשוב: ', 'מה חייב להיות ומה אסור'], f: ['הצג את זה כך: ', 'אורך, רשימה, טבלה'] };
+function build() {
+  const values = keys.map(k => $('#in-' + k).value.trim());
+  const started = values.some(Boolean);
+  const out = [];
+  keys.forEach((k, i) => {
+    if (!values[i] && started) return;
+    const text = values[i] ? values[i].replace(/[.\s]+$/, '') : `[${BLANK[k][1]}]`;
+    out.push(BLANK[k][0], el('mark', k, text), /[?!]$/.test(text) ? ' ' : '. ');
+  });
+  $('#tpl').replaceChildren(...out, 'אם חסר לך מידע, שאל אותי לפני שאתה מתחיל.');
+}
+$('#builder').oninput = build;
+$('#builder').onsubmit = e => e.preventDefault();
+build();
 document.querySelectorAll('[data-copy]').forEach(b => {
   b.onclick = () => copy(b, document.getElementById(b.dataset.copy).textContent);
 });
@@ -166,10 +187,14 @@ const QUIZ = [
   { q: 'התשובה טובה, אבל ארוכה ורשמית מדי. מה כותבים?', ok: 0,
     o: ['״קצר לחצי, ונסח כמו הודעה לחבר״', '״לא אהבתי, תנסה שוב״', 'פותחים שיחה חדשה ושואלים אותו דבר'],
     e: 'אמרתם בדיוק מה לשנות. קלוד ישמור על החלק הטוב ויתקן את השאר.' },
+  { q: 'בכל שיחה אתם מבקשים מקלוד שוב ״בלי מונחים מקצועיים״. מה עושים?', ok: 1,
+    o: ['ממשיכים לבקש בכל פעם', 'מוסיפים את זה להוראות האישיות', 'נשארים בשיחה אחת ארוכה כדי שיזכור'],
+    e: 'מה שנכון תמיד שייך להוראות האישיות. שיחה אחת ארוכה גם צורכת יותר מהמכסה.' },
   { q: 'אתם רוצים עזרה בהבנת מכתב מהבנק. מה עושים קודם?', ok: 1,
     o: ['מצרפים את המכתב כמו שהוא', 'מסתירים שם, מספר זהות ומספר חשבון', 'מצרפים, ומבקשים מקלוד לשכוח את הפרטים'],
     e: 'כדי להסביר את המכתב קלוד לא צריך פרטים מזהים. מסתירים אותם לפני שמצרפים.' }
 ];
+let answered = 0, right = 0;
 QUIZ.forEach(({ q, ok, o, e }) => {
   const f = el('fieldset');
   const fb = el('p', 'fb');
@@ -183,6 +208,9 @@ QUIZ.forEach(({ q, ok, o, e }) => {
       btns[ok].classList.add('yes');
       btns[ok].prepend('✓ ');
       if (i !== ok) { b.classList.add('no'); b.prepend('✗ '); }
+      answered += 1;
+      if (i === ok) right += 1;
+      if (answered === QUIZ.length) $('#score').textContent = `עניתם נכון על ${right} מתוך ${QUIZ.length}.` + (right === QUIZ.length ? ' אתם מוכנים להתחיל.' : ' קראו שוב את ההסברים, ואז נסו משימה אמיתית.');
       fb.replaceChildren(el('strong', '', i === ok ? 'נכון. ' : 'לא בדיוק. '), e);
     };
     return b;
@@ -190,3 +218,96 @@ QUIZ.forEach(({ q, ok, o, e }) => {
   f.append(...btns, fb);
   $('#qs').append(f);
 });
+
+/* השאלון להוראות אישיות. לכל אפשרות: מה רואים, ומה נכתב בהוראות */
+const PROFILE = [
+  { id: 'name', group: 'me', q: 'איך לקרוא לכם?', hint: 'שם פרטי או כינוי', line: v => `קוראים לי ${v}.` },
+  { id: 'gender', group: 'me', q: 'באיזו לשון לפנות אליכם?', type: 'radio', o: [
+    ['נקבה', 'פנה אליי בלשון נקבה.'], ['זכר', 'פנה אליי בלשון זכר.'], ['ניסוח ניטרלי', 'פנה אליי בניסוח ניטרלי, בלי זכר או נקבה.']] },
+  { id: 'about', group: 'me', q: 'מה כדאי שקלוד ידע עליכם?', hint: 'לדוגמה: סטודיו קטן לפילאטיס, שני ילדים, מעט זמן פנוי', line: v => `קצת רקע: ${v}.` },
+  { id: 'use', group: 'me', q: 'במה תרצו עזרה בעיקר?', type: 'checkbox', join: v => `אשתמש בך בעיקר בשביל: ${v.join(', ')}.`, o: [
+    ['לימודים', 'לימודים'], ['כתיבה', 'כתיבה'], ['עבודה ועסק', 'עבודה ועסק'], ['סידורים ותכנון', 'סידורים ותכנון'], ['יצירה', 'יצירה'], ['טכנולוגיה', 'טכנולוגיה']] },
+  { id: 'explain', group: 'how', q: 'איך הכי קל לכם להבין?', type: 'checkbox', o: [
+    ['מילים פשוטות', 'הסבר במילים פשוטות. אם חייבים מונח מקצועי, הסבר אותו.'], ['דוגמאות מהחיים', 'תן דוגמה מהחיים כשאתה מסביר משהו חדש.'], ['צעד אחר צעד', 'פרק משימות לצעדים ממוספרים.'], ['קודם השורה התחתונה', 'התחל מהתשובה עצמה, ורק אחר כך הסבר.']] },
+  { id: 'length', group: 'how', q: 'כמה ארוכה תשובה טובה?', type: 'radio', o: [
+    ['קצרה', 'ענה בקצרה, עד 8 שורות. אם יש עוד מה להוסיף, הצע להרחיב.'], ['בינונית', 'ענה באורך בינוני, בלי הקדמות ובלי חזרות.'], ['מפורטת', 'ענה בפירוט, עם כותרות שקל לסרוק.']] },
+  { id: 'tone', group: 'how', q: 'באיזה טון?', type: 'radio', o: [
+    ['חברי', 'דבר בטון חברי וקליל.'], ['ענייני', 'דבר בטון ענייני וישיר, בלי מחמאות.'], ['סבלני ומעודד', 'דבר בטון סבלני ומעודד, גם בשאלות בסיסיות.']] },
+  { id: 'work', group: 'how', q: 'איך תרצו שהוא יעבוד איתכם?', type: 'checkbox', o: [
+    ['ישאל לפני שמנחש', 'אם חסר מידע חשוב, שאל אותי לפני שאתה מתחיל.'], ['יגיד כשאני טועה', 'אם יש טעות או בעיה במה שכתבתי, אמור זאת ישר והסבר למה.'], ['ימליץ על אפשרות אחת', 'כשיש כמה אפשרויות, המלץ על אחת והסבר בקצרה למה.'], ['יסמן מה לא בטוח', 'ציין במפורש מה לא בטוח ומה כדאי לבדוק.'], ['ילמד אותי ולא יפתור במקומי', 'בנושאי לימוד, תן רמזים ושאלות לפני פתרון מלא.']] },
+  { id: 'avoid', group: 'how', q: 'ממה להימנע?', hint: 'לדוגמה: אימוג׳ים, משפטי פתיחה ארוכים', line: v => `הימנע מ: ${v}.` }
+];
+PROFILE.forEach(p => {
+  if (!p.type) {
+    const label = el('label', '', p.q);
+    label.htmlFor = 'p-' + p.id;
+    const input = el('textarea');
+    input.id = 'p-' + p.id;
+    input.rows = p.id === 'about' ? 2 : 1;
+    input.placeholder = p.hint;
+    $('#pq').append(label, input);
+    return;
+  }
+  const f = el('fieldset', 'chips');
+  f.append(el('legend', '', p.q));
+  const options = p.type === 'radio' ? [...p.o, ['לא משנה לי', '']] : p.o;
+  options.forEach(([text], i) => {
+    const label = el('label', 'chip');
+    const input = el('input');
+    input.type = p.type;
+    input.name = 'p-' + p.id;
+    input.id = `p-${p.id}-${i}`;
+    input.value = i;
+    label.append(input, el('span', '', text));
+    f.append(label);
+  });
+  $('#pq').append(f);
+});
+function profileText() {
+  const lines = { me: [], how: [] };
+  PROFILE.forEach(p => {
+    if (!p.type) {
+      const v = $('#p-' + p.id).value.trim().replace(/\s+/g, ' ').replace(/[.\s]+$/, '');
+      if (v) lines[p.group].push(p.line(v));
+      return;
+    }
+    const picked = [...document.querySelectorAll(`[name="p-${p.id}"]:checked`)].map(x => (p.o[x.value] || [])[1]).filter(Boolean);
+    if (picked.length) lines[p.group].push(...(p.join ? [p.join(picked)] : picked));
+  });
+  if (!lines.me.length && !lines.how.length) return '';
+  const block = (title, l) => l.length ? [title + '\n' + l.map(x => '- ' + x).join('\n')] : [];
+  return [...block('עליי:', lines.me), ...block('איך לענות לי:', lines.how),
+    'אלה ברירות מחדל. אם ביקשתי בשיחה משהו אחר, הבקשה בשיחה קובעת.'].join('\n\n');
+}
+function showProfile() {
+  const text = profileText();
+  $('#mine').textContent = text || 'סמנו תשובה אחת, וההוראות יתחילו להיכתב כאן.';
+  $('#mine-actions').hidden = !text;
+  const n = text.split(/\s+/).filter(w => w && w !== '-').length;
+  $('#words').textContent = n > 150 ? `${n} מילים. זה כבר ארוך, כדאי להשאיר רק את החשוב.` : `${n} מילים, אורך טוב.`;
+}
+$('#profile').oninput = showProfile;
+$('#profile').onsubmit = e => e.preventDefault();
+$('#refine').onclick = e => copy(e.currentTarget, `אלה ההוראות האישיות שאני רוצה לשמור בהגדרות שלך:\n\n${profileText()}\n\nעזור לי לשפר אותן. שאל אותי עד 5 שאלות, אחת בכל פעם, על מה שחסר או לא ברור. אל תבקש פרטים רגישים. בסוף כתוב נוסח סופי של עד 150 מילים, מוכן להדבקה.`);
+showProfile();
+
+/* סימון הפרק הנוכחי בתפריט */
+const links = [...document.querySelectorAll('.toc a')];
+const spots = links.map(a => $(a.getAttribute('href')));
+const bar = $('.toc .wrap');
+let current = -2;
+function track() {
+  let n = -1;
+  spots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) n = i; });
+  if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) n = links.length - 1;
+  if (n === current) return;
+  current = n;
+  links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (n >= 0) {
+    const a = links[n].getBoundingClientRect(), b = bar.getBoundingClientRect();
+    bar.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+  }
+}
+addEventListener('scroll', track, { passive: true });
+addEventListener('resize', track);
+track();

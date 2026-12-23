@@ -9,11 +9,12 @@
 <meta property="og:description" content="איך קלוד עובד ואיך מבקשים ממנו נכון. בעברית פשוטה, עם דוגמאות להעתקה.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182449'/%3E%3Crect x='7' y='9' width='18' height='5' fill='%23ffe066'/%3E%3Crect x='13' y='18' width='12' height='5' fill='%239fe8b4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#81d8d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2381d8d0'/%3E%3Crect x='7' y='9' width='18' height='5' fill='%23060d0d'/%3E%3Crect x='13' y='18' width='12' height='5' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -23,8 +24,6 @@
     <div class="hero-text">
       <h1>קלוד לא מכיר אתכם. ספרו לו.</h1>
       <p class="lead">קלוד הוא תוכנה שמשוחחים איתה בכתב. היא עוזרת ללמוד, לכתוב, לתכנן וליצור. איכות התשובה תלויה מאוד במה שתספרו לה.</p>
-      <p>המדריך מתאים גם למי שאף פעם לא השתמש בבינה מלאכותית. הקריאה לוקחת בערך 10 דקות.</p>
-      <p class="age"><strong>לפני שנרשמים:</strong> לפי תנאי השימוש, חשבון בקלוד מותר מגיל 18. מי שצעיר יותר יכול ללמוד כאן את העקרונות, אבל לא לפתוח חשבון.</p>
     </div>
     <section class="demo" aria-labelledby="demo-title">
       <h2 id="demo-title">נסו: הוסיפו פרטים וראו איך התשובה משתנה</h2>
@@ -35,14 +34,19 @@
         <p class="who">קלוד עונה</p>
         <div class="msg claude" id="demo-reply"></div>
       </div>
+      <button type="button" class="primary" id="next"></button>
       <p class="note">התשובות כאן נכתבו להמחשה.</p>
     </section>
+    <div class="hero-more">
+      <p>המדריך מתאים גם למי שאף פעם לא השתמש בבינה מלאכותית. הקריאה לוקחת בערך רבע שעה, ובדרך בונים <a href="#me">הוראות אישיות לקלוד</a>.</p>
+      <p class="age"><strong>לפני שנרשמים:</strong> לפי תנאי השימוש, חשבון בקלוד מותר מגיל 18. מי שצעיר יותר יכול ללמוד כאן את העקרונות, אבל לא לפתוח חשבון.</p>
+    </div>
   </div>
 </header>
 
 <nav class="toc" aria-label="תוכן המדריך">
   <div class="wrap">
-    <a href="#how">איך זה עובד</a><a href="#ask">איך מבקשים</a><a href="#examples">דוגמאות</a><a href="#talk">ממשיכים לדבר</a><a href="#check">בודקים</a><a href="#safe">פרטיות</a><a href="#tools">כלים</a><a href="#quiz">תרגול</a><a href="#start">מתחילים</a>
+    <a href="#how">איך זה עובד</a><a href="#ask">איך מבקשים</a><a href="#examples">דוגמאות</a><a href="#talk">ממשיכים לדבר</a><a href="#me">הוראות אישיות</a><a href="#check">בודקים</a><a href="#safe">פרטיות</a><a href="#tools">כלים</a><a href="#tokens">טוקנים</a><a href="#quiz">תרגול</a><a href="#start">מתחילים</a>
   </div>
 </nav>
 
@@ -67,11 +71,26 @@
     <div><h3><mark class="d">פרטים</mark></h3><p>מה חייב להיות, ומה אסור?</p><p class="eg">״מצחיק, בלי בדיחות על גיל״</p></div>
     <div><h3><mark class="f">צורה</mark></h3><p>איך התשובה צריכה להיראות?</p><p class="eg">״ארבע שורות, שתי גרסאות״</p></div>
   </div>
-  <div class="template">
-    <div><h3>תבנית להעתקה</h3><p id="tpl">אני רוצה: [מה לקבל]. הרקע: [למי זה ומה המצב]. חשוב: [מה חייב להיות ומה אסור]. הצג את זה כך: [אורך, רשימה, טבלה]. אם חסר לך מידע, שאל אותי לפני שאתה מתחיל.</p></div>
-    <button class="copy" data-copy="tpl">העתקת התבנית</button>
-  </div>
-  <p>המשפט האחרון בתבנית שימושי במיוחד: במקום לנחש, קלוד ישאל אתכם.</p>
+  <form class="builder" id="builder">
+    <div class="fields">
+      <h3>עכשיו אתם: כתבו בקשה אמיתית</h3>
+      <p>בחרו משהו קטן שאתם צריכים השבוע. אפשר לדלג על שדה.</p>
+      <label for="in-g"><mark class="g">מטרה</mark> מה אתם רוצים לקבל?</label>
+      <textarea id="in-g" rows="2" placeholder="לדוגמה: תפריט לארוחת שישי"></textarea>
+      <label for="in-b"><mark class="b">רקע</mark> למי זה, ומה המצב?</label>
+      <textarea id="in-b" rows="2" placeholder="לדוגמה: שישה אנשים, ואחת מהם טבעונית"></textarea>
+      <label for="in-d"><mark class="d">פרטים</mark> מה חייב להיות, ומה אסור?</label>
+      <textarea id="in-d" rows="2" placeholder="לדוגמה: עד שעתיים הכנה, בלי אגוזים"></textarea>
+      <label for="in-f"><mark class="f">צורה</mark> איך התשובה צריכה להיראות?</label>
+      <textarea id="in-f" rows="2" placeholder="לדוגמה: טבלה עם רשימת קניות"></textarea>
+    </div>
+    <div class="result">
+      <h3>הבקשה שלכם</h3>
+      <p id="tpl"></p>
+      <button type="button" class="copy" data-copy="tpl">העתקת הבקשה</button>
+      <p class="note">מה שכתבתם נשאר בדפדפן ולא נשלח לשום מקום. המשפט האחרון גורם לקלוד לשאול במקום לנחש.</p>
+    </div>
+  </form>
 </div></section>
 
 <section id="examples"><div class="wrap">
@@ -97,7 +116,52 @@
   <p><strong>מתי לפתוח שיחה חדשה?</strong> כשעוברים לנושא אחר, או כשהשיחה התארכה וקלוד מתחיל להתבלבל. בשיחה החדשה כתבו שוב את הרקע החשוב.</p>
 </div></section>
 
-<section id="check"><div class="wrap">
+<section id="me"><div class="wrap">
+  <h2>מתנה מהמדריך: קלוד שמכיר אתכם</h2>
+  <p class="intro">בהגדרות של קלוד יש מקום להוראות קבועות, בשם <bdi>Instructions for Claude</bdi>. כותבים פעם אחת מי אתם ואיך נוח לכם לקבל תשובות, וקלוד מתחשב בזה בכל השיחות.</p>
+  <div class="cols">
+    <div><h3>הוראות אישיות</h3><p>מה שנכון לגביכם תמיד.</p><p class="eg">״הסבר בלי מונחים מקצועיים״</p></div>
+    <div><h3>הנחיות של פרויקט</h3><p>מה שנכון לנושא אחד.</p><p class="eg">״זה הקורס שלי בהיסטוריה״</p></div>
+    <div><h3>הבקשה עצמה</h3><p>מה שנכון רק עכשיו.</p><p class="eg">״סכם את המאמר בחמש שורות״</p></div>
+  </div>
+  <form class="builder" id="profile">
+    <div class="fields">
+      <h3>השאלון: שתי דקות, תשע שאלות</h3>
+      <p>ענו רק על מה שמתאים. ההוראות נבנות תוך כדי.</p>
+      <div id="pq"></div>
+    </div>
+    <div class="result">
+      <h3>ההוראות שלכם</h3>
+      <p id="mine" class="lines"></p>
+      <div id="mine-actions" hidden>
+        <button type="button" class="copy" data-copy="mine">העתקת ההוראות</button>
+        <button type="button" class="copy second" id="refine">העתקה עם בקשה לשיפור</button>
+        <p class="note"><span id="words"></span> ״בקשה לשיפור״ מדביקים בשיחה רגילה: קלוד ישאל אתכם עוד כמה שאלות ויציע נוסח מדויק יותר.</p>
+      </div>
+      <p class="note">התשובות נשארות בדפדפן ולא נשלחות לשום מקום.</p>
+    </div>
+  </form>
+  <div class="cols two after">
+    <div><h3>איפה מדביקים</h3>
+      <ol>
+        <li>באתר <bdi>claude.ai</bdi>, לחצו על ראשי התיבות שלכם בפינה השמאלית למטה.</li>
+        <li>בחרו <bdi>Settings</bdi>, ואז <bdi>Your Claude</bdi>. בתצוגה הישנה זה נקרא <bdi>Account</bdi>.</li>
+        <li>הדביקו בשדה <bdi>Instructions</bdi> או <bdi>Instructions for Claude</bdi>, ושמרו.</li>
+      </ol>
+      <p>לא מצאתם את השדה? הדביקו את ההוראות בתחילת שיחה חדשה.</p>
+    </div>
+    <div><h3>איך יוצא מזה הכי הרבה</h3>
+      <ul>
+        <li><strong>קצר עדיף.</strong> השאירו רק מה שחשוב כמעט בכל שיחה.</li>
+        <li><strong>כתבו מה כן לעשות.</strong> ״ענה בחמש שורות״ ברור יותר מ״אל תחפור״.</li>
+        <li><strong>עדכנו אחרי שבוע.</strong> תיקנתם את קלוד על אותו דבר פעמיים? הוסיפו שורה.</li>
+        <li><strong>בלי פרטים רגישים.</strong> לא סיסמאות, מספר זהות, כתובת או מידע רפואי.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="check" class="tint"><div class="wrap">
   <h2>מה בודקים לפני שסומכים</h2>
   <p class="intro">ככל שטעות תעלה לכם יותר, בדקו יותר.</p>
   <div class="cols">
@@ -112,7 +176,7 @@
   <p>השאלה הזו עוזרת לדעת איפה להתחיל, אבל היא לא מחליפה בדיקה במקור.</p>
 </div></section>
 
-<section id="safe" class="tint"><div class="wrap">
+<section id="safe"><div class="wrap">
   <h2>שומרים על הפרטיות</h2>
   <div class="cols two">
     <div><h3>לא כותבים ולא מצרפים</h3><ul><li>סיסמאות וקודי אימות</li><li>מספרי זהות, אשראי וחשבון בנק</li><li>מידע אישי של אנשים אחרים בלי רשותם</li></ul><p>יש מסמך עם פרטים כאלה? מחקו או הסתירו אותם לפני שמצרפים.</p></div>
@@ -120,7 +184,7 @@
   </div>
 </div></section>
 
-<section id="tools"><div class="wrap">
+<section id="tools" class="tint"><div class="wrap">
   <h2>ארבעה כלים שכדאי להכיר</h2>
   <p class="intro">כולם זמינים גם בחשבון החינמי.</p>
   <dl class="facts">
@@ -131,10 +195,38 @@
   </dl>
 </div></section>
 
+<section id="tokens"><div class="wrap">
+  <h2>טוקנים: למה המכסה נגמרת</h2>
+  <p class="intro">טוקן הוא חתיכה קטנה של טקסט: מילה, חלק ממילה או סימן. קלוד קורא וכותב בטוקנים. ככל שיש יותר מה לקרוא ולכתוב, מגיעים מהר יותר למגבלת השימוש.</p>
+  <figure class="grow">
+    <div class="bars" role="img" aria-label="איור: בכל הודעה נוספת באותה שיחה יש לקלוד יותר טקסט להתחשב בו">
+      <div><i class="new"></i><span>הודעה 1</span></div>
+      <div><i class="new"></i><i></i><span>הודעה 2</span></div>
+      <div><i class="new"></i><i></i><i></i><span>הודעה 3</span></div>
+      <div><i class="new"></i><i></i><i></i><i></i><span>הודעה 4</span></div>
+      <div><i class="new"></i><i></i><i></i><i></i><i></i><span>הודעה 5</span></div>
+    </div>
+    <figcaption>קלוד מתחשב גם במה שכבר נאמר, ולכן הודעה בשיחה ארוכה צורכת יותר. הטורקיז הוא ההודעה החדשה, והאפור הוא כל מה שלפניה. האיור להמחשה בלבד.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th scope="col">מבזבז</th><th scope="col">חוסך</th></tr></thead>
+    <tbody>
+      <tr><td>שיחה אחת לכל הנושאים</td><td>שיחה חדשה לכל נושא</td></tr>
+      <tr><td>חמש שאלות קשורות בחמש הודעות</td><td>כל השאלות בהודעה אחת</td></tr>
+      <tr><td>לצרף ספר שלם בשביל פרק אחד</td><td>לצרף רק את העמודים שצריך</td></tr>
+      <tr><td>״תכתוב לי הכול על הנושא״</td><td>״עד 10 שורות, רק מה שחשוב למתחילים״</td></tr>
+      <tr><td>חיפוש באינטרנט פתוח תמיד</td><td>להפעיל רק כשצריך מידע עדכני</td></tr>
+    </tbody>
+  </table>
+  <p><strong>על מה לא חוסכים?</strong> על הרקע. שתי שורות של הסבר עולות פחות משלושה סבבי תיקונים.</p>
+  <p>כמה נשאר לכם? בדקו ב־<bdi>Settings</bdi>, תחת <bdi>Usage</bdi>.</p>
+</div></section>
+
 <section id="quiz" class="tint"><div class="wrap narrow">
   <h2>מה הייתם עושים?</h2>
-  <p class="intro">ארבע שאלות קצרות. אחרי כל תשובה מופיע הסבר.</p>
+  <p class="intro">חמש שאלות קצרות. אחרי כל תשובה מופיע הסבר.</p>
   <div id="qs"></div>
+  <p id="score" class="score" role="status"></p>
 </div></section>
 
 <section id="start"><div class="wrap narrow">
@@ -142,7 +234,8 @@
   <ol class="go">
     <li>היכנסו ל־<a href="https://claude.ai">claude.ai</a> או הורידו את האפליקציה <bdi>Claude by Anthropic</bdi>, ופתחו חשבון חינמי.</li>
     <li>כתבו בעברית. התפריטים עצמם כנראה יופיעו באנגלית.</li>
-    <li>בחרו משימה אמיתית וקטנה מהשבוע שלכם, והשתמשו בתבנית.</li>
+    <li>הדביקו בהגדרות את <a href="#me">ההוראות האישיות</a> שבניתם.</li>
+    <li>בחרו משימה אמיתית וקטנה מהשבוע שלכם, ומלאו את <a href="#builder">הטופס</a>.</li>
     <li>בקשו לפחות תיקון אחד. שם רואים את ההבדל.</li>
   </ol>
   <p>בחשבון החינמי יש מגבלת שימוש שמתחדשת כל חמש שעות. אם נעצרתם, זו כנראה הסיבה.</p>
@@ -151,6 +244,7 @@
     <ul>
       <li>ספרו לקלוד <mark class="g">מה אתם רוצים</mark>, <mark class="b">מה הרקע</mark>, <mark class="d">מה חשוב</mark> ו<mark class="f">איך להציג</mark>.</li>
       <li>התשובה הראשונה היא טיוטה. אמרו בדיוק מה לשנות.</li>
+      <li>הוראות אישיות כותבים פעם אחת, והן עובדות בכל השיחות.</li>
       <li>בדקו עובדות חשובות במקור אחר.</li>
       <li>אל תשתפו סיסמאות ופרטים מזהים.</li>
     </ul>
@@ -159,9 +253,9 @@
 </main>
 
 <footer><div class="wrap">
-  <p>מדריך עצמאי, לא מטעם <bdi>Anthropic</bdi>. המידע על גיל, חשבון חינמי, כלים ופרטיות נבדק ב־23.12.2026 ועשוי להשתנות.</p>
-  <p>מקורות: <a href="https://www.anthropic.com/legal/consumer-terms">תנאי שימוש</a>, <a href="https://claude.com/pricing">מסלולים</a>, <a href="https://support.claude.com/en/">מרכז העזרה</a>, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">הגדרות פרטיות</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">המלצות לכתיבת בקשות</a>.</p>
+  <p>מדריך עצמאי, לא מטעם <bdi>Anthropic</bdi>. המידע על גיל, חשבון חינמי, כלים, הוראות אישיות, מגבלות ופרטיות נבדק ב־23.12.2026 ועשוי להשתנות.</p>
+  <p>מקורות: <a href="https://www.anthropic.com/legal/consumer-terms">תנאי שימוש</a>, <a href="https://claude.com/pricing">מסלולים</a>, <a href="https://support.claude.com/en/">מרכז העזרה</a>, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">הגדרות פרטיות</a>, <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">התאמה אישית</a>, <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">שימוש חסכוני</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary">מהו טוקן</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">המלצות לכתיבת בקשות</a>.</p>
 </div></footer>
-<script src="app.js"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
