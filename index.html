@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#81d8d0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2381d8d0'/%3E%3Crect x='7' y='9' width='18' height='5' fill='%23060d0d'/%3E%3Crect x='13' y='18' width='12' height='5' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preload" href="heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -21,7 +21,7 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1>קלוד לא מכיר אתכם. ספרו לו.</h1>
-      <p class="lead">קלוד הוא תוכנה שמשוחחים איתה בכתב. היא עוזרת ללמוד, לכתוב, לתכנן וליצור. איכות התשובה תלויה מאוד במה שתספרו לה.</p>
+      <p class="lead">קלוד הוא תוכנה שמשוחחים איתה בכתב או <a href="#voice">בקול</a>, גם בעברית. היא עוזרת ללמוד, לכתוב, לתכנן וליצור. איכות התשובה תלויה מאוד במה שתספרו לה.</p>
     </div>
     <section class="demo" aria-labelledby="demo-title">
       <h2 id="demo-title">נסו: הוסיפו פרטים וראו איך התשובה משתנה</h2>
@@ -89,6 +89,17 @@
       <p class="note">מה שכתבתם נשאר בדפדפן ולא נשלח לשום מקום. המשפט האחרון גורם לקלוד לשאול במקום לנחש.</p>
     </div>
   </form>
+  <div id="voice" class="after">
+    <h2>אפשר גם פשוט לדבר</h2>
+    <p class="intro">לא חייבים להקליד. יש שתי דרכים לדבר עם קלוד, ושתיהן זמינות גם בחינם וגם בעברית.</p>
+    <div class="cols">
+      <div><h3>הכתבה</h3><p>אתם מדברים, והדברים הופכים לטקסט. קלוד עונה בכתב.</p><p>באפליקציה בטלפון: לחצו על המיקרופון בתיבת הכתיבה, דברו, ואז לחצו על החץ לשליחה.</p></div>
+      <div><h3>שיחה קולית <bdi>(Voice mode)</bdi></h3><p>אתם מדברים, וקלוד עונה לכם בקול.</p><p>לחצו על סמל גלי הקול ליד תיבת הכתיבה. זה עובד בטלפון, באתר ובתוכנה למחשב.</p></div>
+      <div><h3>למה כדאי</h3><ul><li>קל יותר לספר הרבה רקע, וכך התשובה מדויקת יותר.</li><li>מתאים כשהידיים תפוסות, או כשקשה להקליד.</li><li>אפשר לחשוב בקול ולבקש מקלוד לעשות סדר.</li><li>אפשר לעבור בין קול לכתב באותה שיחה.</li></ul></div>
+    </div>
+    <p>נסו להגיד: <q>אני אספר לך מה קורה, קצת מבולגן. בסוף תסכם מה הבנת ותשאל מה חסר.</q></p>
+    <p class="note">בעברית זה עדיין בגרסת ניסיון, אז בדקו ששמות ומספרים נקלטו נכון. שיחה קולית נספרת במגבלת השימוש. כברירת מחדל ההקלטה נמחקת, והטקסט נשמר בשיחה.</p>
+  </div>
 </div></section>
 
 <section id="examples"><div class="wrap">
@@ -231,7 +242,7 @@
   <h2>מתחילים עכשיו</h2>
   <ol class="go">
     <li>היכנסו ל־<a href="https://claude.ai">claude.ai</a> או הורידו את האפליקציה <bdi>Claude by Anthropic</bdi>, ופתחו חשבון חינמי.</li>
-    <li>כתבו בעברית. התפריטים עצמם כנראה יופיעו באנגלית.</li>
+    <li>כתבו או <a href="#voice">דברו</a> בעברית. התפריטים עצמם כנראה יופיעו באנגלית.</li>
     <li>הדביקו בהגדרות את <a href="#me">ההוראות האישיות</a> שבניתם.</li>
     <li>בחרו משימה אמיתית וקטנה מהשבוע שלכם, ומלאו את <a href="#builder">הטופס</a>.</li>
     <li>בקשו לפחות תיקון אחד. שם רואים את ההבדל.</li>
@@ -251,11 +262,11 @@
 </main>
 
 <footer><div class="wrap">
-  <p>מדריך עצמאי, לא מטעם <bdi>Anthropic</bdi>. המידע על גיל, חשבון חינמי, כלים, הוראות אישיות, מגבלות ופרטיות נבדק ב־23.12.2026 ועשוי להשתנות.</p>
-  <p>מקורות: <a href="https://www.anthropic.com/legal/consumer-terms">תנאי שימוש</a>, <a href="https://claude.com/pricing">מסלולים</a>, <a href="https://support.claude.com/en/">מרכז העזרה</a>, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">הגדרות פרטיות</a>, <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">התאמה אישית</a>, <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">שימוש חסכוני</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary">מהו טוקן</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">המלצות לכתיבת בקשות</a>.</p>
+  <p>מדריך עצמאי, לא מטעם <bdi>Anthropic</bdi>. המידע על גיל, חשבון חינמי, קול, כלים, הוראות אישיות, מגבלות ופרטיות נבדק ב־23.12.2026 ועשוי להשתנות.</p>
+  <p>מקורות: <a href="https://www.anthropic.com/legal/consumer-terms">תנאי שימוש</a>, <a href="https://claude.com/pricing">מסלולים</a>, <a href="https://support.claude.com/en/">מרכז העזרה</a>, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">הגדרות פרטיות</a>, <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">התאמה אישית</a>, <a href="https://support.claude.com/en/articles/11101966-use-voice-mode">שיחה קולית</a>, <a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">הכתבה</a>, <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">שימוש חסכוני</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary">מהו טוקן</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">המלצות לכתיבת בקשות</a>.</p>
   <p><strong>פרטיות:</strong> האתר לא משתמש בעוגיות ולא אוסף את התשובות שלכם. הוא מאוחסן בגיטהאב, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">שרושמת כתובות IP לצורכי אבטחה</a>.</p>
   <p><strong>נגישות:</strong> השתדלנו שהמדריך יהיה נוח לכולם. נתקלתם בבעיה? ספרו למי ששלח לכם אותו.</p>
 </div></footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

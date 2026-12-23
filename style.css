@@ -107,6 +107,7 @@ textarea::placeholder{color:#8fa19f;opacity:1}
 .chip input:checked+span{background:var(--tif);border-color:var(--tif);color:var(--ink)}
 .chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
 .after{margin:4.5rem 0 0}
+#voice{scroll-margin-top:2.5rem}
 
 .grow{margin:0 0 3rem}
 .bars{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;align-items:end;max-width:42rem}
