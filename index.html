@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מתחילים עם קלוד: מדריך פשוט</title>
+<meta name="description" content="איך קלוד עובד ואיך מבקשים ממנו נכון. מדריך קצר בעברית פשוטה, עם דוגמאות להעתקה.">
+<meta property="og:title" content="מתחילים עם קלוד: מדריך פשוט">
+<meta property="og:description" content="איך קלוד עובד ואיך מבקשים ממנו נכון. בעברית פשוטה, עם דוגמאות להעתקה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182449'/%3E%3Crect x='7' y='9' width='18' height='5' fill='%23ffe066'/%3E%3Crect x='13' y='18' width='12' height='5' fill='%239fe8b4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>קלוד לא מכיר אתכם. ספרו לו.</h1>
+      <p class="lead">קלוד הוא תוכנה שמשוחחים איתה בכתב. היא עוזרת ללמוד, לכתוב, לתכנן וליצור. איכות התשובה תלויה מאוד במה שתספרו לה.</p>
+      <p>המדריך מתאים גם למי שאף פעם לא השתמש בבינה מלאכותית. הקריאה לוקחת בערך 10 דקות.</p>
+      <p class="age"><strong>לפני שנרשמים:</strong> לפי תנאי השימוש, חשבון בקלוד מותר מגיל 18. מי שצעיר יותר יכול ללמוד כאן את העקרונות, אבל לא לפתוח חשבון.</p>
+    </div>
+    <section class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">נסו: הוסיפו פרטים וראו איך התשובה משתנה</h2>
+      <div class="steps" id="steps" role="group" aria-label="כמה מידע נותנים לקלוד"></div>
+      <div aria-live="polite">
+        <p class="who">אתם כותבים</p>
+        <div class="msg me" id="demo-ask"></div>
+        <p class="who">קלוד עונה</p>
+        <div class="msg claude" id="demo-reply"></div>
+      </div>
+      <p class="note">התשובות כאן נכתבו להמחשה.</p>
+    </section>
+  </div>
+</header>
+
+<nav class="toc" aria-label="תוכן המדריך">
+  <div class="wrap">
+    <a href="#how">איך זה עובד</a><a href="#ask">איך מבקשים</a><a href="#examples">דוגמאות</a><a href="#talk">ממשיכים לדבר</a><a href="#check">בודקים</a><a href="#safe">פרטיות</a><a href="#tools">כלים</a><a href="#quiz">תרגול</a><a href="#start">מתחילים</a>
+  </div>
+</nav>
+
+<main id="main">
+<section id="how"><div class="wrap">
+  <h2>איך קלוד עובד</h2>
+  <p class="intro">דמיינו עובד חדש ומוכשר ביום הראשון שלו. הוא יודע הרבה על העולם, אבל לא יודע עליכם כלום. ארבעה דברים שכדאי לזכור:</p>
+  <dl class="facts">
+    <div><dt>הוא בונה תשובה מילה אחרי מילה</dt><dd>קלוד למד מכמויות עצומות של טקסט, ולפיהן הוא מנסח תשובה חדשה בכל פעם. לכן אותה שאלה יכולה לקבל ניסוחים שונים.</dd></div>
+    <div><dt>הוא עובד עם מה שנתתם לו</dt><dd>הוא רואה את מה שכתבתם בשיחה ואת הקבצים שצירפתם. ייתכן שיזכור גם דברים משיחות קודמות, אבל אל תסמכו על זה. מה שחשוב, כתבו.</dd></div>
+    <div><dt>כשחסר מידע, הוא מנחש</dt><dd>אם לא אמרתם למי המכתב מיועד, הוא יבחר בשבילכם. לכן בקשה כללית מקבלת תשובה כללית.</dd></div>
+    <div><dt>הוא יכול לטעות ולהישמע בטוח</dt><dd>תשובה מנוסחת יפה יכולה לכלול שם, מספר או מקור שגויים. את מה שחשוב צריך לבדוק.</dd></div>
+  </dl>
+</div></section>
+
+<section id="ask" class="tint"><div class="wrap">
+  <h2>ארבעה חלקים של בקשה טובה</h2>
+  <p class="intro">כתבו כמו שמסבירים לחבר, במשפטים רגילים. אין מילות קסם. לשאלה פשוטה מספיק משפט אחד, ולמשימה חשובה כדאי לכלול את ארבעת החלקים.</p>
+  <div class="parts">
+    <div><h3><mark class="g">מטרה</mark></h3><p>מה אתם רוצים לקבל?</p><p class="eg">״כתוב ברכה ליום הולדת״</p></div>
+    <div><h3><mark class="b">רקע</mark></h3><p>למי זה, ומה המצב?</p><p class="eg">״לסבא שלי, בן 80, אוהב כדורגל״</p></div>
+    <div><h3><mark class="d">פרטים</mark></h3><p>מה חייב להיות, ומה אסור?</p><p class="eg">״מצחיק, בלי בדיחות על גיל״</p></div>
+    <div><h3><mark class="f">צורה</mark></h3><p>איך התשובה צריכה להיראות?</p><p class="eg">״ארבע שורות, שתי גרסאות״</p></div>
+  </div>
+  <div class="template">
+    <div><h3>תבנית להעתקה</h3><p id="tpl">אני רוצה: [מה לקבל]. הרקע: [למי זה ומה המצב]. חשוב: [מה חייב להיות ומה אסור]. הצג את זה כך: [אורך, רשימה, טבלה]. אם חסר לך מידע, שאל אותי לפני שאתה מתחיל.</p></div>
+    <button class="copy" data-copy="tpl">העתקת התבנית</button>
+  </div>
+  <p>המשפט האחרון בתבנית שימושי במיוחד: במקום לנחש, קלוד ישאל אתכם.</p>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <h2>אותה משימה, שתי בקשות</h2>
+  <p class="intro">בחרו נושא. אפשר להעתיק כל בקשה ולהחליף את הפרטים בשלכם.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="נושאי הדוגמאות"></div>
+  <div id="panel" role="tabpanel" tabindex="0"></div>
+  <noscript>כדי לראות את הדוגמאות צריך להפעיל JavaScript בדפדפן.</noscript>
+</div></section>
+
+<section id="talk" class="tint"><div class="wrap">
+  <h2>התשובה הראשונה היא טיוטה</h2>
+  <p class="intro">לא יצא טוב? אל תוותרו ואל תתחילו מחדש. אמרו מה לשנות, כמו שאומרים לאדם שעובד איתכם.</p>
+  <table>
+    <thead><tr><th scope="col">תגובה שלא עוזרת</th><th scope="col">תגובה שעוזרת</th></tr></thead>
+    <tbody>
+      <tr><td>״לא טוב, תנסה שוב״</td><td>״הפתיחה טובה. קצר את האמצע בחצי״</td></tr>
+      <tr><td>״זה מסובך מדי״</td><td>״הסבר שוב בלי מונחים מקצועיים, עם דוגמה מהמטבח״</td></tr>
+      <tr><td>״תעשה את זה יותר מגניב״</td><td>״כתוב כמו הודעה לחבר, במשפטים קצרים״</td></tr>
+      <tr><td>״טעית״</td><td>״הפגישה ביום שלישי, לא ביום שני. תקן רק את זה״</td></tr>
+    </tbody>
+  </table>
+  <p><strong>מתי לפתוח שיחה חדשה?</strong> כשעוברים לנושא אחר, או כשהשיחה התארכה וקלוד מתחיל להתבלבל. בשיחה החדשה כתבו שוב את הרקע החשוב.</p>
+</div></section>
+
+<section id="check"><div class="wrap">
+  <h2>מה בודקים לפני שסומכים</h2>
+  <p class="intro">ככל שטעות תעלה לכם יותר, בדקו יותר.</p>
+  <div class="cols">
+    <div><h3>אפשר לזרום</h3><ul><li>רעיונות ושמות</li><li>ניסוח של טקסט שלכם</li><li>טיוטה ראשונה שתעברו עליה</li></ul></div>
+    <div><h3>חובה לבדוק במקור אחר</h3><ul><li>מספרים, תאריכים ומחירים</li><li>ציטוטים, מחקרים וקישורים</li><li>חדשות ושעות פתיחה</li></ul></div>
+    <div><h3>לא מחליטים רק לפי קלוד</h3><ul><li>בריאות ותרופות</li><li>חוזים וזכויות</li><li>כסף והשקעות</li></ul><p>קלוד יכול לעזור להכין שאלות. את ההחלטה מקבלים עם איש מקצוע.</p></div>
+  </div>
+  <div class="template">
+    <div><h3>בקשה שעוזרת לבדוק</h3><p id="chk">אילו חלקים בתשובה שלך פחות בטוחים? ציין מה כדאי לי לבדוק, ואיפה.</p></div>
+    <button class="copy" data-copy="chk">העתקת הבקשה</button>
+  </div>
+  <p>השאלה הזו עוזרת לדעת איפה להתחיל, אבל היא לא מחליפה בדיקה במקור.</p>
+</div></section>
+
+<section id="safe" class="tint"><div class="wrap">
+  <h2>שומרים על הפרטיות</h2>
+  <div class="cols two">
+    <div><h3>לא כותבים ולא מצרפים</h3><ul><li>סיסמאות וקודי אימות</li><li>מספרי זהות, אשראי וחשבון בנק</li><li>מידע אישי של אנשים אחרים בלי רשותם</li></ul><p>יש מסמך עם פרטים כאלה? מחקו או הסתירו אותם לפני שמצרפים.</p></div>
+    <div><h3>שתי הגדרות שכדאי להכיר</h3><ul><li><strong>שימוש בשיחות לאימון.</strong> אפשר לכבות: <bdi>Settings</bdi>, אחר כך <bdi>Privacy</bdi>, ושם <bdi>Help Improve our AI models</bdi>.</li><li><strong>שיחה זמנית.</strong> סמל רוח הרפאים בשיחה חדשה פותח שיחה שלא נשמרת בהיסטוריה ולא משמשת לאימון. היא עדיין נשמרת אצל החברה, בדרך כלל 30 יום.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <h2>ארבעה כלים שכדאי להכיר</h2>
+  <p class="intro">כולם זמינים גם בחשבון החינמי.</p>
+  <dl class="facts">
+    <div><dt>צירוף קבצים ותמונות</dt><dd>צרפו מסמך או צילום ושאלו עליו. טוב לסיכום, להסבר ולתיקון. אפשר עד 20 קבצים בשיחה.</dd></div>
+    <div><dt>חיפוש באינטרנט</dt><dd>מתאים למידע עדכני. מפעילים בכפתור <bdi>+</bdi> ליד תיבת הכתיבה, תחת <bdi>Web search</bdi>. באייפון זה נמצא בהגדרות. פתחו את המקורות וודאו שזה מה שכתוב בהם.</dd></div>
+    <div><dt>פרויקטים <bdi>(Projects)</bdi></dt><dd>תיקייה לנושא אחד, עם קבצים והנחיות קבועות. כך לא מסבירים את הרקע מחדש בכל שיחה. בחינם אפשר עד חמישה.</dd></div>
+    <div><dt>יצירות <bdi>(Artifacts)</bdi></dt><dd>קלוד יכול להכין מסמך, דף אינטרנט או משחק קטן ולהציג אותו ליד השיחה. בקשו שינויים עד שזה מתאים.</dd></div>
+  </dl>
+</div></section>
+
+<section id="quiz" class="tint"><div class="wrap narrow">
+  <h2>מה הייתם עושים?</h2>
+  <p class="intro">ארבע שאלות קצרות. אחרי כל תשובה מופיע הסבר.</p>
+  <div id="qs"></div>
+</div></section>
+
+<section id="start"><div class="wrap narrow">
+  <h2>מתחילים עכשיו</h2>
+  <ol class="go">
+    <li>היכנסו ל־<a href="https://claude.ai">claude.ai</a> או הורידו את האפליקציה <bdi>Claude by Anthropic</bdi>, ופתחו חשבון חינמי.</li>
+    <li>כתבו בעברית. התפריטים עצמם כנראה יופיעו באנגלית.</li>
+    <li>בחרו משימה אמיתית וקטנה מהשבוע שלכם, והשתמשו בתבנית.</li>
+    <li>בקשו לפחות תיקון אחד. שם רואים את ההבדל.</li>
+  </ol>
+  <p>בחשבון החינמי יש מגבלת שימוש שמתחדשת כל חמש שעות. אם נעצרתם, זו כנראה הסיבה.</p>
+  <div class="card">
+    <h3>לזכור מכל המדריך</h3>
+    <ul>
+      <li>ספרו לקלוד <mark class="g">מה אתם רוצים</mark>, <mark class="b">מה הרקע</mark>, <mark class="d">מה חשוב</mark> ו<mark class="f">איך להציג</mark>.</li>
+      <li>התשובה הראשונה היא טיוטה. אמרו בדיוק מה לשנות.</li>
+      <li>בדקו עובדות חשובות במקור אחר.</li>
+      <li>אל תשתפו סיסמאות ופרטים מזהים.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>מדריך עצמאי, לא מטעם <bdi>Anthropic</bdi>. המידע על גיל, חשבון חינמי, כלים ופרטיות נבדק ב־23.12.2026 ועשוי להשתנות.</p>
+  <p>מקורות: <a href="https://www.anthropic.com/legal/consumer-terms">תנאי שימוש</a>, <a href="https://claude.com/pricing">מסלולים</a>, <a href="https://support.claude.com/en/">מרכז העזרה</a>, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">הגדרות פרטיות</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">המלצות לכתיבת בקשות</a>.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
